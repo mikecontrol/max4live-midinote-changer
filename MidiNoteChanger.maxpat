@@ -4,7 +4,7 @@
 		"appversion" : 		{
 			"major" : 8,
 			"minor" : 6,
-			"revision" : 4,
+			"revision" : 5,
 			"architecture" : "x64",
 			"modernui" : 1
 		}
@@ -46,7 +46,7 @@
 					"numinlets" : 1,
 					"numoutlets" : 3,
 					"outlettype" : [ "int", "int", "int" ],
-					"patching_rect" : [ 50.0, 50.0, 50.0, 22.0 ],
+					"patching_rect" : [ 50.0, 50.0, 45.0, 22.0 ],
 					"id" : "obj-1"
 				}
 
@@ -72,7 +72,7 @@
 					"numinlets" : 1,
 					"numoutlets" : 3,
 					"outlettype" : [ "", "", "" ],
-					"patching_rect" : [ 50.0, 150.0, 130.0, 22.0 ],
+					"patching_rect" : [ 50.0, 150.0, 119.0, 22.0 ],
 					"id" : "obj-3"
 				}
 
@@ -85,7 +85,7 @@
 					"numinlets" : 1,
 					"numoutlets" : 2,
 					"outlettype" : [ "int", "int" ],
-					"patching_rect" : [ 50.0, 220.0, 70.0, 22.0 ],
+					"patching_rect" : [ 50.0, 220.0, 60.0, 22.0 ],
 					"id" : "obj-4"
 				}
 
@@ -105,14 +105,17 @@
 ,
 			{
 				"box" : 				{
-					"maxclass" : "live.numbox",
+					"maxclass" : "number",
 					"annotation" : "Root note: 0=C, 1=C#, ..., 11=B",
+					"minimum" : 0,
+					"maximum" : 11,
 					"numinlets" : 1,
 					"numoutlets" : 2,
-					"outlettype" : [ "", "float" ],
-					"parameter_enable" : 1,
-					"patching_rect" : [ 250.0, 50.0, 44.0, 15.0 ],
-					"presentation_rect" : [ 20.0, 20.0, 44.0, 15.0 ],
+					"outlettype" : [ "", "bang" ],
+					"parameter_enable" : 0,
+					"patching_rect" : [ 250.0, 50.0, 50.0, 22.0 ],
+					"presentation" : 1,
+					"presentation_rect" : [ 20.0, 20.0, 50.0, 22.0 ],
 					"id" : "obj-6"
 				}
 
@@ -125,7 +128,7 @@
 					"numinlets" : 1,
 					"numoutlets" : 1,
 					"outlettype" : [ "" ],
-					"patching_rect" : [ 310.0, 50.0, 95.0, 22.0 ],
+					"patching_rect" : [ 310.0, 50.0, 93.0, 22.0 ],
 					"id" : "obj-7"
 				}
 
@@ -133,15 +136,16 @@
 ,
 			{
 				"box" : 				{
-					"maxclass" : "live.menu",
+					"maxclass" : "umenu",
 					"annotation" : "Select scale",
+					"items" : [ "major", "minor", "dorian", "phrygian", "lydian", "mixolydian", "minorPentatonic", "majorPentatonic", "blues", "chromatic" ],
 					"numinlets" : 1,
 					"numoutlets" : 3,
-					"outlettype" : [ "", "", "float" ],
-					"parameter_enable" : 1,
-					"patching_rect" : [ 250.0, 100.0, 110.0, 15.0 ],
-					"presentation_rect" : [ 80.0, 20.0, 110.0, 15.0 ],
-					"items" : [ "major", ",", "minor", ",", "dorian", ",", "phrygian", ",", "lydian", ",", "mixolydian", ",", "minorPentatonic", ",", "majorPentatonic", ",", "blues", ",", "chromatic" ],
+					"outlettype" : [ "int", "", "" ],
+					"parameter_enable" : 0,
+					"patching_rect" : [ 250.0, 100.0, 130.0, 22.0 ],
+					"presentation" : 1,
+					"presentation_rect" : [ 80.0, 20.0, 130.0, 22.0 ],
 					"id" : "obj-8"
 				}
 
@@ -154,7 +158,7 @@
 					"numinlets" : 1,
 					"numoutlets" : 1,
 					"outlettype" : [ "" ],
-					"patching_rect" : [ 380.0, 100.0, 98.0, 22.0 ],
+					"patching_rect" : [ 390.0, 100.0, 96.0, 22.0 ],
 					"id" : "obj-9"
 				}
 
@@ -175,17 +179,20 @@
 ,
 			{
 				"box" : 				{
-					"maxclass" : "live.grid",
-					"annotation" : "Visual keyboard (one octave)",
-					"numinlets" : 2,
-					"numoutlets" : 6,
-					"outlettype" : [ "", "", "", "", "", "" ],
-					"parameter_enable" : 1,
-					"rows" : 1,
-					"columns" : 12,
-					"matrixmode" : 1,
-					"patching_rect" : [ 450.0, 200.0, 260.0, 24.0 ],
-					"presentation_rect" : [ 20.0, 50.0, 260.0, 24.0 ],
+					"maxclass" : "multislider",
+					"annotation" : "Visual keyboard (one octave). Lit bar = played note.",
+					"numinlets" : 1,
+					"numoutlets" : 2,
+					"outlettype" : [ "", "" ],
+					"parameter_enable" : 0,
+					"setminmax" : [ 0.0, 1.0 ],
+					"setstyle" : 1,
+					"size" : 12,
+					"slidercolor" : [ 0.0, 0.8, 0.2, 1.0 ],
+					"bgcolor" : [ 0.2, 0.2, 0.2, 1.0 ],
+					"patching_rect" : [ 450.0, 200.0, 260.0, 40.0 ],
+					"presentation" : 1,
+					"presentation_rect" : [ 20.0, 60.0, 260.0, 40.0 ],
 					"id" : "obj-11"
 				}
 
@@ -193,14 +200,42 @@
 ,
 			{
 				"box" : 				{
-					"maxclass" : "message",
-					"text" : "set C major",
-					"numinlets" : 2,
-					"numoutlets" : 1,
-					"outlettype" : [ "" ],
-					"patching_rect" : [ 450.0, 280.0, 160.0, 22.0 ],
-					"presentation_rect" : [ 20.0, 90.0, 160.0, 22.0 ],
+					"maxclass" : "comment",
+					"text" : "C major",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 450.0, 280.0, 160.0, 20.0 ],
+					"presentation" : 1,
+					"presentation_rect" : [ 20.0, 110.0, 260.0, 20.0 ],
 					"id" : "obj-12"
+				}
+
+			}
+,
+			{
+				"box" : 				{
+					"maxclass" : "comment",
+					"text" : "Root (0=C):",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 180.0, 50.0, 70.0, 20.0 ],
+					"presentation" : 1,
+					"presentation_rect" : [ 20.0, 1.0, 70.0, 20.0 ],
+					"id" : "obj-13"
+				}
+
+			}
+,
+			{
+				"box" : 				{
+					"maxclass" : "comment",
+					"text" : "Scale:",
+					"numinlets" : 1,
+					"numoutlets" : 0,
+					"patching_rect" : [ 190.0, 100.0, 45.0, 20.0 ],
+					"presentation" : 1,
+					"presentation_rect" : [ 80.0, 1.0, 45.0, 20.0 ],
+					"id" : "obj-14"
 				}
 
 			}
